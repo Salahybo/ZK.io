@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roblox Mini Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial,sans-serif;background:#111827;color:white;text-align:center;padding:20px;}
+a{color:#22c55e;text-decoration:none;margin:10px;display:inline-block;}
+h1{color:#fca5a5;}
+</style>
+</head>
+<body>
+<h1>Roblox Mini Games</h1>
+<p>Play fun mini-games and collect coins!</p>
+<div>
+<a href="games.html">Go to Games</a>
+<a href="memory.html">Memory Flip Game</a>
+</div>
+<div class="score">Coins: <span id="coins">0</span></div>
+<script>
+let coins=0;
+function addCoins(n){coins+=n;document.getElementById('coins').innerText=coins;}
+</script>
+</body>
+</html>

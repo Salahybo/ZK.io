@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Mini Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial,sans-serif;background:#111827;color:white;text-align:center;padding:20px;}
+a{color:#22c55e;text-decoration:none;margin:10px;display:inline-block;}
+h1{color:#fca5a5;}
+button{padding:10px 20px;margin:5px;background:#22c55e;color:white;border:none;border-radius:8px;cursor:pointer;}
+.score{margin-top:15px;font-size:18px;}
+</style>
+</head>
+<body>
+<h1>Mini Games</h1>
+<p>Click a game to play!</p>
+<div>
+<button onclick="addCoins(10)">Click Frenzy (+10 coins)</button>
+<button onclick="addCoins(15)">Random Roll (+15 coins)</button>
+<button onclick="addCoins(5)">Quick Reaction (+5 coins)</button>
+</div>
+<div><a href="index.html">Back Home</a> <a href="memory.html">Memory Flip</a></div>
+<div class="score">Coins: <span id="coins">0</span></div>
+<script>
+let coins=0;
+function addCoins(n){coins+=n;document.getElementById('coins').innerText=coins;}
+</script>
+</body>
+</html>

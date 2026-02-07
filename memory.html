@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<div><a href="index.html">Home</a> <a href="games.html">Games</a></div>
+<script>
+let coins=0;
+function addCoins(n){coins+=n;document.getElementById('coins').innerText=coins;}
+
+
+const symbols=['★','▲','●','■','◆','♥','☀','☂'];
+let cardsArray=[...symbols,...symbols];
+shuffle(cardsArray);
+
+
+const gameDiv=document.getElementById('game');
+cardsArray.forEach((sym,i)=>{
+const card=document.createElement('div');
+card.classList.add('card');
+card.dataset.symbol=sym;
+card.innerText='';
+gameDiv.appendChild(card);
+});
+
+
+let flipped=[];
+let matched=0;
+let streak=0;
+
+
+function flipCard(card){
+if(flipped.includes(card)||card.classList.contains('flipped'))return;
+card.classList.add('flipped');
+card.innerText=card.dataset.symbol;
+flipped.push(card);
+if(flipped.length===2){setTimeout(checkMatch,800);}
+}
+
+
+function checkMatch(){
+const [card1,card2]=flipped;
+if(card1.dataset.symbol===card2.dataset.symbol){
+addCoins(10+streak*5);
+streak++;
+matched+=2;
+if(matched===cardsArray.length){alert('All matched! Bonus 50 coins!'); addCoins(50); resetGame();}
+} else {
+card1.classList.remove('flipped'); card1.innerText='';
+card2.classList.remove('flipped'); card2.innerText='';
+streak=0;
+}
+flipped=[];
+}
+
+
+function resetGame(){
+matched=0; streak=0;
+cardsArray=[...symbols,...symbols];
+shuffle(cardsArray);
+const allCards=document.querySelectorAll('.card');
+allCards.forEach((card,i)=>{ card.classList.remove('flipped'); card.innerText=''; card.dataset.symbol=cardsArray[i]; });
+}
+
+
+function shuffle(array){
+for(let i=array.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[array[i],array[j]]=[array[j],array[i]];
+}
+}
+
+
+document.querySelectorAll('.card').forEach(card=>{
+card.addEventListener('click',()=>flipCard(card));
+});
+</script>
+</body>
+</html>
